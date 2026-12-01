@@ -26,6 +26,7 @@ Writing style is in `rules/writing-style.md`.
 - Mark what is unchecked with `[check]` instead of leaving it out. Say where a fact came from, and do not state forum
   posts or search snippets as fact.
 - When a decision is replaced, mark the old one "superseded YYYY-MM-DD by ..." instead of deleting it.
+- When Markus links a specific file or message, read that one item; ask before searching Slack or Drive more widely.
 - Point to evidence (paths, links, queries, ticket IDs) rather than paraphrasing it.
 - Before stating that a system lacks something or that data is stale, check it on the live system; one source not
   showing it is not evidence.
