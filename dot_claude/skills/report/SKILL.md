@@ -66,3 +66,5 @@ scroll position.
 - When the data behind a scenario parameter is thin, propose round assumptions and label them, instead of deriving a
   fudged value.
 - Check paraphrased quotes against the Granola transcript before they go into a draft.
+- Before structuring a document for a mixed audience, list each reader's questions and agree the structure with
+  Markus before building.
