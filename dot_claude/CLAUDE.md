@@ -72,5 +72,7 @@ involved, or for the relevant CLAUDE.md. State the lesson, not the incident. Add
 
 - Secrets live only in git-ignored files (`config.env`), never in scripts, CLAUDE.md, or commits. Check `git status`
   before committing.
+- To read a config that holds secrets, parse it and mask every value under secret-like keys (multi-line ones
+  included); a line regex leaks keys it does not anticipate, such as `smtp_pass` or multi-line keys.
 - Commit messages: one line, sentence case, naming the change ("Add Shelly onboarding script"), no prefixes.
   When to commit is set per repo.
