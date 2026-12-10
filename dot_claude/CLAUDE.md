@@ -34,6 +34,8 @@ Writing style is in `rules/writing-style.md`.
   showing it is not evidence.
 - When work moves between sessions mid-task, write a handover brief (`cowork-brief-*.md`): current state, exact
   commands to resume, open tasks.
+- In herdr, peers are in `herdr agent list`; message them with SendMessage; only the agent that owns a project folder
+  writes its CLAUDE.md (`herdr` skill).
 
 ## Learning from corrections
 

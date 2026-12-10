@@ -4,4 +4,14 @@
 {{- if .chezmoi.stdin }}{{ $s = fromJson .chezmoi.stdin }}{{ end -}}
 {{- $s = setValueAtPath "statusLine" (dict "type" "command" "command" "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-command.sh\"" "refreshInterval" 10) $s -}}
 {{- $s = setValueAtPath "cleanupPeriodDays" 365 $s -}}
+{{- /* Add the herdr agent-naming SessionStart hook once, beside entries Claude and herdr own. */ -}}
+{{- $nameCmd := "sh \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/herdr-agent-name.sh\"" -}}
+{{- $hooks := dict -}}{{- if hasKey $s "hooks" }}{{ $hooks = get $s "hooks" }}{{ end -}}
+{{- $ss := list -}}{{- if hasKey $hooks "SessionStart" }}{{ $ss = get $hooks "SessionStart" }}{{ end -}}
+{{- $found := false -}}
+{{- range $ss }}{{ range (get . "hooks") }}{{ if contains "herdr-agent-name.sh" (get . "command") }}{{ $found = true }}{{ end }}{{ end }}{{ end -}}
+{{- if not $found -}}
+{{- $ss = append $ss (dict "matcher" "^(startup|resume)$" "hooks" (list (dict "type" "command" "command" $nameCmd "timeout" 5))) -}}
+{{- $_ := set $hooks "SessionStart" $ss -}}{{- $_ := set $s "hooks" $hooks -}}
+{{- end -}}
 {{ toPrettyJson "  " $s }}

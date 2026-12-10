@@ -1,0 +1,13 @@
+id = "local.space-titles"
+name = "Space titles"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Copy an agent's terminal title (Claude's session title) onto its space as the $title token"
+platforms = ["macos", "linux"]
+
+[[startup]]
+command = ["./space-titles.sh"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["./space-titles.sh"]
