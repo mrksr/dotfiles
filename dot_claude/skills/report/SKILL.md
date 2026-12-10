@@ -40,6 +40,8 @@ scroll position.
 2. Check that every number in the TL;DR appears, with its source, in a section or appendix.
 3. Check that every embedded image path exists.
 4. Read the TL;DR alone: does it state the conclusion and what is asked of the reader?
+- Before a deliverable goes to Markus, a fresh agent reads it once as its real audience, given the work without the
+  reasoning. List what changed because of it under "checked".
 
 ## Gotchas
 

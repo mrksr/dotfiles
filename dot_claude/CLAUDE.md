@@ -12,6 +12,8 @@ Writing style is in `rules/writing-style.md`.
   that has them, rename them to the date of the first commit that added the folder
   (`git log --diff-filter=A --format=%ad --date=short -- <folder> | tail -1`), update references in Markdown, and
   leave flow exports and other snapshots unchanged.
+- The first-commit date follows the folder across renames: `--diff-filter=A` alone returns the date of a rename (such
+  as the commit that added the month prefix), so run it on the folder's name before that rename.
 - Before starting a new project, read the repo's `INDEX.md` (when there is one) for earlier work to build on.
 - Work done in another repo (an eval run in a monorepo, a deployed dashboard) gets a stub project in the cowork repo:
   a README with repo, branch, MR, exact commands, where the results are, and the conclusions.
@@ -54,6 +56,15 @@ involved, or for the relevant CLAUDE.md. State the lesson, not the incident. Add
 - In dotfiles, change the tool-specific config, not a shared one, and respect `CLAUDE_CONFIG_DIR` instead of
   hardcoding `~/.claude`.
 - Draft messages to people in project files only. Never send them or create Slack or mail drafts unless asked.
+
+## Reports and decisions
+
+- End every task with three parts: done; checked, and how; not checked. Never write "should work".
+- Label what Markus says as fault, idea, or verdict. Only verdicts are recorded as decisions.
+- A named fault stands for its class: search the whole deliverable for it and fix every instance.
+- Disagree before doing: state the objection and the reason once, then follow the decision.
+- Nothing a program can check goes to Markus: run the style, render, and link checks first.
+- A routine done by hand twice becomes a script with at most five lines of output and a verdict word.
 
 ## Secrets and commits
 
