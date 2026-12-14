@@ -42,7 +42,7 @@ rows = [
 prefix = "ctrl+a"
 switch_workspace = "prefix+shift+1..9"
 focus_agent = "prefix+alt+1..9"   # needs Option as Alt in Ghostty (macos-option-as-alt)
-# Decision 2026-12-14, Markus: j/k cycle agents, space flips back, pane focus moves to shift+h/j/k/l.
+# Decision 2026-12-14, Markus: j/k cycle agents, h/l switch tabs, space flips back, pane focus on shift+h/j/k/l.
 next_agent = "prefix+j"
 previous_agent = "prefix+k"
 last_pane = "prefix+space"
@@ -50,6 +50,8 @@ focus_pane_left = "prefix+shift+h"
 focus_pane_down = "prefix+shift+j"
 focus_pane_up = "prefix+shift+k"
 focus_pane_right = "prefix+shift+l"
+previous_tab = "prefix+h"
+next_tab = "prefix+l"
 
 # ctrl+a then a sends a literal ctrl+a (start of line) to the pane.
 [[keys.command]]
