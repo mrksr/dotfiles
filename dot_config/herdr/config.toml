@@ -7,6 +7,7 @@ delivery = "system"
 enabled = false
 
 [ui]
+agent_panel_sort = "priority"   # sidebar is an attention queue
 status_indicators = "symbols"
 
 [theme]
@@ -41,6 +42,14 @@ rows = [
 prefix = "ctrl+a"
 switch_workspace = "prefix+shift+1..9"
 focus_agent = "prefix+alt+1..9"   # needs Option as Alt in Ghostty (macos-option-as-alt)
+# Decision 2026-12-14, Markus: j/k cycle agents, space flips back, pane focus moves to shift+h/j/k/l.
+next_agent = "prefix+j"
+previous_agent = "prefix+k"
+last_pane = "prefix+space"
+focus_pane_left = "prefix+shift+h"
+focus_pane_down = "prefix+shift+j"
+focus_pane_up = "prefix+shift+k"
+focus_pane_right = "prefix+shift+l"
 
 # ctrl+a then a sends a literal ctrl+a (start of line) to the pane.
 [[keys.command]]
