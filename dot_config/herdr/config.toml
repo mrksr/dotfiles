@@ -14,20 +14,11 @@ status_indicators = "symbols"
 name = "kanagawa"
 auto_switch = false
 
-# Informative names: agents show their terminal title (Claude's session title),
-# spaces show the latest agent title, reported by the local.space-titles plugin
-# (~/.config/herdr/plugins/space-titles).
+# Decision 2026-12-14, Markus: the pane label set by hooks/herdr-tab-name.sh, then space and project folder dimmed.
 [ui.sidebar.agents]
 rows = [
-  ["state_icon", "terminal_title_stripped"],
-  ["agent", "machine", "workspace", "tab"],
-]
-
-# Claude rows: session title in bold, herdr agent name and place dimmed.
-[ui.sidebar.agents.rows_by_agent]
-claude = [
-  ["state_icon", { token = "terminal_title_stripped", bold = true }],
-  [{ token = "agent", dim = true }, { token = "workspace", dim = true }, { token = "tab", dim = true }],
+  ["state_icon", { token = "pane", bold = true }],
+  [{ token = "workspace", dim = true }, { token = "$project", dim = true }],
 ]
 
 [ui.sidebar.spaces]
