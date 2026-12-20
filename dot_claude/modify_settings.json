@@ -4,14 +4,23 @@
 {{- if .chezmoi.stdin }}{{ $s = fromJson .chezmoi.stdin }}{{ end -}}
 {{- $s = setValueAtPath "statusLine" (dict "type" "command" "command" "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline-command.sh\"" "refreshInterval" 10) $s -}}
 {{- $s = setValueAtPath "cleanupPeriodDays" 365 $s -}}
-{{- /* Add the herdr agent-naming SessionStart hook once, beside entries Claude and herdr own. */ -}}
-{{- $nameCmd := "sh \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/herdr-agent-name.sh\"" -}}
+{{- /* Add each herdr hook once, beside entries Claude and herdr own. */ -}}
+{{- $dir := "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks" -}}
 {{- $hooks := dict -}}{{- if hasKey $s "hooks" }}{{ $hooks = get $s "hooks" }}{{ end -}}
-{{- $ss := list -}}{{- if hasKey $hooks "SessionStart" }}{{ $ss = get $hooks "SessionStart" }}{{ end -}}
+{{- $own := list
+  (dict "event" "SessionStart" "script" "herdr-agent-name.sh" "matcher" "^(startup|resume)$" "command" (printf "sh \"%s/herdr-agent-name.sh\"" $dir))
+  (dict "event" "SessionStart" "script" "herdr-agent-state.sh" "matcher" "*" "command" (printf "sh \"%s/herdr-agent-state.sh\" session" $dir))
+  (dict "event" "Stop" "script" "herdr-tab-name.sh" "matcher" "" "command" (printf "bash \"%s/herdr-tab-name.sh\"" $dir))
+-}}
+{{- range $h := $own -}}
+{{- $entries := list -}}{{- if hasKey $hooks $h.event }}{{ $entries = get $hooks $h.event }}{{ end -}}
 {{- $found := false -}}
-{{- range $ss }}{{ range (get . "hooks") }}{{ if contains "herdr-agent-name.sh" (get . "command") }}{{ $found = true }}{{ end }}{{ end }}{{ end -}}
+{{- range $entries }}{{ range (get . "hooks") }}{{ if contains $h.script (get . "command" | toString) }}{{ $found = true }}{{ end }}{{ end }}{{ end -}}
 {{- if not $found -}}
-{{- $ss = append $ss (dict "matcher" "^(startup|resume)$" "hooks" (list (dict "type" "command" "command" $nameCmd "timeout" 5))) -}}
-{{- $_ := set $hooks "SessionStart" $ss -}}{{- $_ := set $s "hooks" $hooks -}}
+{{- $entry := dict "hooks" (list (dict "type" "command" "command" $h.command "timeout" 5)) -}}
+{{- if $h.matcher }}{{ $_ := set $entry "matcher" $h.matcher }}{{ end -}}
+{{- $_ := set $hooks $h.event (append $entries $entry) -}}
 {{- end -}}
+{{- end -}}
+{{- $_ := set $s "hooks" $hooks -}}
 {{ toPrettyJson "  " $s }}
